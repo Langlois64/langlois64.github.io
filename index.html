@@ -20,7 +20,7 @@
         }
     </script>
     <style>
-               
+        /* PALETTE & VARIABLES */
         :root {
             --header-height: 50px;
             --bg-main: #0F1923;
@@ -28,15 +28,13 @@
             --text-dark: #e5e5e5;
             --text-light: #ffffff;
             --accent: #25CC68;
-            --accent-hover: #25CC68;
-            --card-bg: #16171a;
             --card-border: #11111c;
         }
 
-        *{
+        * {
             box-sizing: border-box;
         }
-        
+
         html, body {
             margin: 0;
             padding: 0;
@@ -47,11 +45,11 @@
             scroll-behavior: smooth;
         }
 
-        body { 
-            padding-top: var(--header-height); 
+        body {
+            padding-top: var(--header-height);
         }
 
-        /* TITRES  */
+        /* TITRES */
         h1, h2 {
             position: relative;
             text-align: center;
@@ -65,30 +63,26 @@
             left: 50%;
             bottom: 0;
             transform: translateX(-50%);
-            width: 60%;        
+            width: 60%;
             height: 3px;
             background: var(--accent);
             border-radius: 2px;
-        }       
-        h3{
+        }
+        h3 {
             font-size: 1.6em;
             margin: 0 0 10px 0;
             text-align: center;
             color: var(--text-light);
         }
-        h4{
+        h4 {
             margin: 0 0 10px 0;
             color: var(--text-light);
         }
-        h5{
+        h5 {
             margin: 0 0 5px 0;
             color: var(--text-light);
         }
 
-        /* Tu veux sans doute que les h3 ne soient PAS soulignés */
-        h3::after {
-            display: none !important;
-        }
         /* HEADER FIXE */
         header {
             position: fixed;
@@ -108,6 +102,7 @@
             color: var(--text-light);
             font-size: 1.1em;
             text-decoration: none;
+            cursor: pointer;
             transition: 0.2s;
         }
         header a:hover {
@@ -137,29 +132,34 @@
         }
         h1 {
             font-size: clamp(1.8rem, 4vw, 2.8rem);
-            font-weight: 600;     
-        }  
+            font-weight: 600;
+            margin: 0;
+        }
         #home p {
             color: var(--text-light);
-            font-size: clamp(1em, 1.6vw, 1.15em);
+            font-size: clamp(1em, 1.6vw, 1.4em);
             font-weight: 600;
             line-height: 1.3;
             max-width: 60ch;
+            margin-top: 10px;
         }
         .cat-btn-cv {
+            display: block;
+            width: 50%;
+            text-align: center;
+            text-decoration: none;
             border: 3px solid var(--accent);
-            border-color: var(--accent);
             padding: 12px 25px;
             border-radius: 10px;
             color: var(--text-light);
             font-size: 1em;
             cursor: pointer;
             transition: 0.2s;
-            margin-top: 15px; /* petit espace propre */
+            margin-top: 15px;
             background-color: transparent;
         }
 
-        /* ABOUTME */
+        /* ABOUT ME */
         #aboutme {
             background: var(--bg-dark);
             min-height: calc(100vh - var(--header-height));
@@ -173,53 +173,50 @@
             margin: 0 auto;
         }
         .about-column {
-                display: flex;
-                flex-direction: column;
-                gap: 12px;
-                height: 100%;
-        }       
-
-        /* Make each column split into two equal-height children */
-        .about-column > div {
-            flex: 1 1 auto;
             display: flex;
             flex-direction: column;
-            min-height: 0; /* allow children to shrink and enable internal scrolling if needed */
-            overflow: auto;
+            gap: 12px;
+            height: 100%;
         }
-
         #aboutme p {
             color: var(--text-light);
             font-size: 1em;
             font-weight: bold;
-            margin: 0 0 0px 0;
+            margin: 0;
         }
-        
+
+        /* Cartes de la section À propos */
+        #bio-random, #stack-tech, #exp-pro, #formation {
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: auto;
+            transition: 0.2s;
+        }
         #bio-random, #stack-tech {
-              border-radius: 12px;
-              padding: 12px;
-              transition: 0.2s;
-              position: relative;
-              display: flex;
-              flex-direction: column;
-              border: 1px solid var(--accent);
-              max-height: none;
-              flex: 1 1 auto;
-              min-height: 0;
-              overflow: auto;
-            
+            border: 1px solid var(--accent);
         }
         #stack-tech {
-            padding: 16px 20px; /* remplace les 50px latéraux */
+            padding: 16px 20px;
         }
-        
+        #exp-pro {
+            border: 1px solid #ff8c00;
+            gap: 8px;
+        }
+        #formation {
+            border: 1px solid #00ffe5;
+        }
+
+        /* GRILLE OUTILS & TECHNOLOGIES */
         .stack-categories {
             display: flex;
             flex-direction: column;
             gap: 12px;
             margin-top: 6px;
         }
-        
         .stack-label {
             display: block;
             font-size: 0.78em;
@@ -229,13 +226,14 @@
             margin-bottom: 6px;
             font-weight: bold;
         }
-        
         .stack-row {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 8px;
         }
-        
+        .stack-row-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
         .stack-chip {
             background: #1e1f26;
             border: 1px solid var(--card-border);
@@ -249,58 +247,18 @@
             font-size: 0.85em;
             transition: 0.2s;
         }
-        
         .stack-chip:hover {
             transform: translateY(-2px);
             border-color: var(--accent);
         }
-        
         .stack-chip img {
             width: 30px;
             height: 30px;
             object-fit: contain;
             flex-shrink: 0;
         }
-        
-        /* Dans tes media queries existantes : */
-        @media (max-width: 900px) {
-            .stack-row {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
 
-        #exp-pro {
-              border-radius: 12px;
-              padding: 14px 16px;
-              border: 1px solid #ff8c00;
-              display: flex;
-              flex-direction: column;
-              gap: 8px;
-              transition: 0.2s;
-              flex: 1 1 auto;
-              min-height: 0;
-              overflow: auto;
-        }
-        
-        /* Titre Expérience Professionnelle */
-       
-        
-
-
-        #formation {
-              border-radius: 12px;
-              padding: 12px;
-              transition: 0.2s;
-              position: relative;
-              display: flex;
-              flex-direction: column;
-              border: 1px solid #00ffe5;
-              flex: 1 1 auto;
-              min-height: 0;
-              overflow: auto;
-        }
-
-        /* Meta row: image left, titles/text right on wide screens */
+        /* Meta row (Expérience & Formation) */
         .meta-row {
             display: flex;
             flex-direction: column;
@@ -308,69 +266,31 @@
             align-items: flex-start;
         }
         .meta-row img {
-            width: 100px;
             height: auto;
             border-radius: 8px;
             flex: 0 0 auto;
         }
-        .meta-text { flex: 1 1 auto; }
-
-        @media (min-width: 720px) {
-            .meta-row { flex-direction: row; align-items: center; }
-            .meta-row img { width: 120px; }
-            .meta-text h4, .meta-text h5 { margin: 0; }
-            .meta-text p { margin: 6px 0 0 0; }
+        .meta-text {
+            flex: 1 1 auto;
         }
-
-        .stack-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            column-gap: 40px;
-            margin-top: 8px;
-        }
-        .stack-item {
-            background: #1e1f26;
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            padding: 8px;
-            text-align: center;
-            color: var(--text-light);
-            font-size: 0.90em;
-            display: flex;
-            flex-direction: column;
-            align-items:center;
-            justify-content: center; /* IMPORTANT pour centrer */
-            gap: 4px;
-            transition: 0.2s;
-            
-            aspect-ratio: 1/1;
-        }
-
-        .stack-item:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent);
-        }
-        .stack-item img {
-            width: 60px;
-            height: 60px;
-            object-fit: contain;
-        }
-        #aboutme p {
-            color: var(--text-light);
-            font-size: 1em;
-            font-weight: bold;
-        }
-        #exp-pro img{
+        #exp-pro img {
             width: 80px;
-            height: auto;
-            
         }
         #formation img {
             width: 140px;
-            height: auto;
         }
+
         /* PROJETS */
+        #projets-section {
+            width: 100%;
+            text-align: center;
+            padding-top: 30px;
+            margin-bottom: 6px;
+        }
+        #projets-section h2 {
+            font-size: 2.5em;
+            color: var(--text-light);
+        }
         #projets {
             background: var(--bg-main);
             min-height: calc(100vh - var(--header-height) - 30px);
@@ -380,18 +300,11 @@
             flex-wrap: wrap;
             align-content: start;
             justify-content: space-evenly;
-            padding: 3% 5% 4% 5%; /* reduce top padding to bring boxes closer to the title */
+            padding: 3% 5% 4% 5%;
             border-bottom: 2px solid var(--accent);
             overflow: auto;
             max-width: 1980px;
             margin: 0 auto;
-        }
-        #projets-section {
-            width: 100%;
-            text-align: center; /* Centre l'élément enfant inline-block */
-            margin-top: 0;   /* header is fixed, section heights already account for it */
-            padding-top: 30px; /* no extra offset needed here */
-            margin-bottom: 6px;
         }
         #projets-personnels, #projets-professionnels, #projets-iut {
             width: 340px;
@@ -400,8 +313,7 @@
             border-radius: 12px;
             padding: 15px;
             transition: 0.2s;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            position: relative;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
             display: flex;
             flex-direction: column;
         }
@@ -409,22 +321,20 @@
         #projets-professionnels { border: 1px solid #ff8c00; }
         #projets-iut { border: 1px solid #00ffe5; }
         #projets-personnels:hover, #projets-professionnels:hover, #projets-iut:hover {
-            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
             transform: translateY(-3px);
         }
-
         .card-content {
             flex: 1;
             display: flex;
             flex-direction: column;
             gap: 10px;
         }
-
         .card-content img {
             width: 100%;
         }
 
-        /* BOUTONS DISCOVER*/
+        /* BOUTONS DISCOVER */
         .cat-btn-personnel, .cat-btn-professionnel, .cat-btn-iut {
             border: none;
             padding: 12px 25px;
@@ -435,7 +345,6 @@
             transition: 0.2s;
             margin-top: 15px;
             display: flex;
-            text-align: center;
             justify-content: center;
             align-items: center;
             text-decoration: none;
@@ -452,22 +361,31 @@
             color: var(--text-light);
             border-top: 2px solid var(--accent);
         }
+        #contact h2 {
+            color: var(--text-light);
+            font-size: 2em;
+        }
 
-        /* ============================= */
-        /* RESPONSIVE - TABLETTES / PETITS ECRANS */
-        /* ============================= */
+        /* RESPONSIVE */
+        @media (min-width: 720px) {
+            .meta-row {
+                flex-direction: row;
+                align-items: center;
+            }
+            .meta-text h4, .meta-text h5 {
+                margin: 0;
+            }
+        }
+
         @media (max-width: 900px) {
             #aboutme {
                 grid-template-columns: 1fr;
             }
-            .stack-grid {
-                grid-template-columns: repeat(3, 1fr);
+            .stack-row, .stack-row-3 {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        /* ============================= */
-        /* RESPONSIVE - MOBILE */
-        /* ============================= */
         @media (max-width: 600px) {
             :root {
                 --header-height: 46px;
@@ -478,7 +396,6 @@
             header a {
                 font-size: 0.9em;
             }
-
             #home {
                 flex-direction: column;
                 justify-content: center;
@@ -495,44 +412,30 @@
                 max-width: none;
             }
             .cat-btn-cv {
-                width: 100% !important;
+                width: 100%;
             }
-
             h1::after, h2::after {
                 width: 80%;
             }
-
             #aboutme {
                 padding: 12px 5%;
             }
             #stack-tech {
-                padding-left: 12px;
-                padding-right: 12px;
+                padding: 12px;
             }
-            .stack-grid {
-                grid-template-columns: repeat(2, 1fr);
-                column-gap: 10px;
-            }
-            .stack-item img {
-                width: 44px;
-                height: 44px;
-            }
-
             #exp-pro img, #formation img {
                 width: 60px;
             }
-
             #projets {
                 flex-direction: column;
                 align-items: center;
                 gap: 20px;
-                padding: 6% 6%;
+                padding: 6%;
             }
             #projets-personnels, #projets-professionnels, #projets-iut {
                 width: 100%;
             }
         }
-
     </style>
 </head>
 <body>
@@ -547,13 +450,13 @@
 
     <!-- HOME -->
     <div id="home">
-        <img src="mapp.png" />
+        <img src="mapp.png" alt="Photo de Thomas Langlois">
         <div>
-            <h1 style="margin:0;">Thomas LANGLOIS</h1>
-            <p style="font-size:1.4em;color:var(--text-light);margin-top:10px;">
+            <h1>Thomas LANGLOIS</h1>
+            <p>
                 Apprenti technicien en R&D électronique ainsi qu'étudiant en 3ᵉ année de BUT Génie Électrique et Informatique Industrielle souhaitant intégrer une école d'ingénieurs, je suis un passionné de robotique et d'électronique embarquée.
             </p>
-            <a href="CV_Thomas_Langlois.pdf" download class="cat-btn-cv" style="width:50%; display:block; text-align:center;">
+            <a href="CV_Thomas_Langlois.pdf" download class="cat-btn-cv">
                 Télécharger mon CV
             </a>
         </div>
@@ -568,7 +471,6 @@
             </div>
             <div id="stack-tech">
                 <h3>Outils & technologies</h3>
-            
                 <div class="stack-categories">
                     <div class="stack-group">
                         <span class="stack-label">CAO & Mécanique</span>
@@ -579,7 +481,7 @@
                             <div class="stack-chip"><img src="images/logos/fusion.png" alt="Fusion 360"><span>Fusion 360</span></div>
                         </div>
                     </div>
-            
+
                     <div class="stack-group">
                         <span class="stack-label">Systèmes embarqués</span>
                         <div class="stack-row">
@@ -589,7 +491,7 @@
                             <div class="stack-chip"><img src="images/logos/arduino.png" alt="Arduino"><span>Arduino</span></div>
                         </div>
                     </div>
-            
+
                     <div class="stack-group">
                         <span class="stack-label">Programmation & Simulation</span>
                         <div class="stack-row">
@@ -602,16 +504,17 @@
 
                     <div class="stack-group">
                         <span class="stack-label">Robotique & Systèmes autonomes</span>
-                        <div class="stack-row">
-                            <div class="stack-chip"><img src="images/logos/c++.png" alt="C++"><span>ROS 2</span></div>
-                            <div class="stack-chip"><img src="images/logos/python.png" alt="Python"><span>ArduPilot</span></div>
-                            <div class="stack-chip"><img src="images/logos/matlab.png" alt="MATLAB"><span>Betalfight</span></div>
+                        <div class="stack-row stack-row-3">
+                            <div class="stack-chip"><img src="images/logos/c++.png" alt="ROS 2"><span>ROS 2</span></div>
+                            <div class="stack-chip"><img src="images/logos/python.png" alt="ArduPilot"><span>ArduPilot</span></div>
+                            <div class="stack-chip"><img src="images/logos/matlab.png" alt="Betaflight"><span>Betaflight</span></div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class ="about-column">
+
+        <div class="about-column">
             <div id="exp-pro">
                 <h3>Expérience professionnelle</h3>
                 <div class="meta-row">
@@ -623,7 +526,7 @@
                 </div>
                 <div>
                     <p>Dans ce bureau d'études spécialisé dans la conception de drones d'inspection en milieu confiné, j'ai pu découvrir la complexité des PCB industriels à travers différents projets, en particulier lorsque mes travaux ont porté sur les radiofréquences.</p>
-                    <p>Compétences développées :</p>    
+                    <p>Compétences développées :</p>
                     <p>- Établissement de cahiers des charges techniques.</p>
                     <p>- Conception de circuits imprimés multicouches à impédance contrôlée.</p>
                     <p>- Réalisation de dessins techniques.</p>
@@ -637,68 +540,54 @@
                     <div class="meta-text">
                         <h4>BUT Génie Électrique et Informatique Industrielle</h4>
                         <h5>IUT Grand Ouest Normandie, 09/2024 - 06/2027</h5>
-
                     </div>
                 </div>
-                <p>D'une durée de 3 ans, le BUT GEII allie théorie et pratique afin de préparer au métier de technicien dans les domaines suivants : robotique, électronique, automatisme, énergie. Son programme est structuré autour de 4 compétences : Concevoir, Vérifier, Maintenir et Intégrer. <br>Malgré un parcours AII (Automatisme & Informatique Industrielle), je me suis spécialisé en électronique par le biais de concours de robotique ainsi que de mon alternance.</p>
+                <p>D'une durée de 3 ans, le BUT GEII allie théorie et pratique afin de préparer au métier de technicien dans les domaines suivants : robotique, électronique, automatisme, énergie. Son programme est structuré autour de 4 compétences : Concevoir, Vérifier, Maintenir et Intégrer.<br>Malgré un parcours AII (Automatisme & Informatique Industrielle), je me suis spécialisé en électronique par le biais de concours de robotique ainsi que de mon alternance.</p>
             </div>
         </div>
     </div>
 
     <!-- SECTION PROJETS -->
     <div id="projets-section">
-        <h2 style="text-align:center;margin-top:0px;font-size:2.5em;color:var(--text-light);">
-            Projets
-        </h2>
+        <h2>Projets</h2>
     </div>
 
     <!-- CARTES PROJETS -->
     <div id="projets">
-
         <div id="projets-personnels">
             <h3>Personnels</h3>
-
             <div class="card-content">
                 <p>Développement de prototypes mêlant robotique autonome, systèmes embarqués et observation du vivant.</p>
-                <img src="images/Pi_Cam.png">
+                <img src="images/Pi_Cam.png" alt="Projets personnels">
             </div>
-
             <a href="projets-perso.html" class="cat-btn-personnel">Découvrir</a>
-
-
         </div>
 
         <div id="projets-professionnels">
             <h3>Professionnels</h3>
-
             <div class="card-content">
                 <p>Développement électronique de briques technologiques intégrées dans des drones volants / roulants.</p>
-                <img src="images/altium_pcb.png" />
+                <img src="images/altium_pcb.png" alt="Projets professionnels">
             </div>
-
             <a href="projets-pro.html" class="cat-btn-professionnel">Découvrir</a>
         </div>
 
         <div id="projets-iut">
             <h3>Universitaires</h3>
-
             <div class="card-content">
                 <p>Situations d'Apprentissage et d'Évaluation regroupant électronique, informatique et automatisme.</p>
-                <img src="images/geii.png">
+                <img src="images/geii.png" alt="Projets universitaires">
             </div>
-
             <a href="projets-iut.html" class="cat-btn-iut">Découvrir</a>
         </div>
-
     </div>
 
     <!-- CONTACT -->
     <div id="contact">
-        <h2 style="color:var(--text-light);font-size:2em;">Contact</h2>
+        <h2>Contact</h2>
         <p>Mail : <a id="email" href="mailto:pcthomaslanglois@gmail.com">pcthomaslanglois@gmail.com</a></p>
-        <p>LinkedIn :  <a href="https://www.linkedin.com/in/thomas-langlois50/">Profil LinkedIn</a></p>
+        <p>LinkedIn : <a href="https://www.linkedin.com/in/thomas-langlois50/">Profil LinkedIn</a></p>
     </div>
 
 </body>
-
 </html>
