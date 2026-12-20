@@ -20,13 +20,9 @@
         }
     </script>
     <style>
-        /* Make sizing predictable and expose header height */
+               
         :root {
             --header-height: 50px;
-        }
-        * { box-sizing: border-box; }
-        /* PALETTE PROFESSIONNELLE */
-        :root {
             --bg-main: #0F1923;
             --bg-dark: #11111c;
             --text-dark: #e5e5e5;
@@ -36,6 +32,11 @@
             --card-bg: #16171a;
             --card-border: #11111c;
         }
+
+        *{
+            box-sizing: border-box;
+        }
+        
         html, body {
             margin: 0;
             padding: 0;
@@ -46,9 +47,29 @@
             scroll-behavior: smooth;
         }
 
-        /* push page content below fixed header so sections appear full */
-        body { padding-top: var(--header-height); }
-        
+        body { 
+            padding-top: var(--header-height); 
+        }
+
+        /* TITRES  */
+        h1, h2 {
+            position: relative;
+            text-align: center;
+            display: inline-block;
+            margin: 0 auto;
+            padding-bottom: 10px;
+        }
+        h1::after, h2::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 60%;        
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }       
         h3{
             font-size: 1.6em;
             margin: 0 0 10px 0;
@@ -62,27 +83,6 @@
         h5{
             margin: 0 0 5px 0;
             color: var(--text-light);
-        }
-        /* Soulignement élégant pour les titres H1 et H2 */
-        h1, h2 {
-            position: relative;
-            text-align: center;
-            display: inline-block;
-            margin: 0 auto;
-            padding-bottom: 10px;
-        }
-
-        /* Trait sous les titres */
-        h1::after, h2::after {
-            content: "";
-            position: absolute;
-            left: 50%;
-            bottom: 0;
-            transform: translateX(-50%);
-            width: 60%;          /* largeur du soulignement */
-            height: 3px;
-            background: var(--accent);
-            border-radius: 2px;
         }
 
         /* Tu veux sans doute que les h3 ne soient PAS soulignés */
