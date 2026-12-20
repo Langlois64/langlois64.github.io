@@ -209,8 +209,64 @@
               overflow: auto;
             
         }
-        #stack-tech{
-            padding: 16px 20px;
+        #stack-tech {
+            padding: 16px 20px; /* remplace les 50px latéraux */
+        }
+        
+        .stack-categories {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 6px;
+        }
+        
+        .stack-label {
+            display: block;
+            font-size: 0.78em;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+        
+        .stack-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        
+        .stack-chip {
+            background: #1e1f26;
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--text-light);
+            font-size: 0.85em;
+            transition: 0.2s;
+        }
+        
+        .stack-chip:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+        
+        .stack-chip img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        
+        /* Dans tes media queries existantes : */
+        @media (max-width: 900px) {
+            .stack-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         #exp-pro {
