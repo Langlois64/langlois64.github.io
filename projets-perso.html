@@ -97,18 +97,18 @@
             max-width: 72ch;
         }
 
-        /* GRILLE DES PROJETS */
+        /* GRILLE DES PROJETS (identique à projets-iut.html : 4 cartes/ligne, alignées à gauche) */
         .projects-grid {
             display: flex;
             flex-wrap: wrap;
             justify-content: flex-start;
-            gap: 24px;
-            padding: 0 6% 80px;
-            max-width: 1400px;
+            gap: 20px;
+            padding: 0 5% 80px;
+            max-width: 1600px;
             margin: 0 auto;
             align-items: flex-start;
         }
-        
+
         /* CARTE */
         .project-card {
             background: var(--card-bg);
@@ -118,9 +118,8 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
-            width: calc((100% - 72px) / 4); /* 72px = 3 espaces de 24px */
-            min-width: 260px;
-            max-width: 350px;
+            width: calc((100% - 60px) / 4); /* 60px = 3 espaces de 20px */
+            min-width: 240px;
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
         }
 
@@ -266,15 +265,21 @@
             box-shadow: 0 0 12px rgba(37, 204, 104, 0.22);
         }
 
-        /* TABLETTE */
-        @media (max-width: 1100px) {
+        /* TABLETTE LARGE : 3 cartes/ligne */
+        @media (max-width: 1180px) {
             .project-card {
-                width: calc((100% - 24px) / 2);
-                max-width: 340px;
+                width: calc((100% - 40px) / 3);
             }
         }
-        
-        /* MOBILE */
+
+        /* TABLETTE : 2 cartes/ligne */
+        @media (max-width: 900px) {
+            .project-card {
+                width: calc((100% - 20px) / 2);
+            }
+        }
+
+        /* MOBILE : 1 carte/ligne */
         @media (max-width: 600px) {
             :root {
                 --header-height: 46px;
@@ -289,7 +294,6 @@
             .project-card {
                 width: 100%;
                 min-width: 0;
-                max-width: none;
             }
         }
     </style>
