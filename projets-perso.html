@@ -99,15 +99,16 @@
 
         /* GRILLE DES PROJETS */
         .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 24px;
             padding: 0 6% 80px;
             max-width: 1400px;
             margin: 0 auto;
-            align-items: start;
+            align-items: flex-start;
         }
-
+        
         /* CARTE */
         .project-card {
             background: var(--card-bg);
@@ -117,6 +118,9 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
+            width: calc((100% - 72px) / 4); /* 72px = 3 espaces de 24px */
+            min-width: 260px;
+            max-width: 310px;
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
         }
 
@@ -262,6 +266,14 @@
             box-shadow: 0 0 12px rgba(37, 204, 104, 0.22);
         }
 
+        /* TABLETTE */
+        @media (max-width: 1100px) {
+            .project-card {
+                width: calc((100% - 24px) / 2);
+                max-width: 340px;
+            }
+        }
+        
         /* MOBILE */
         @media (max-width: 600px) {
             :root {
@@ -271,9 +283,13 @@
                 padding: 32px 5% 24px;
             }
             .projects-grid {
-                grid-template-columns: 1fr;
                 gap: 18px;
                 padding: 0 5% 50px;
+            }
+            .project-card {
+                width: 100%;
+                min-width: 0;
+                max-width: none;
             }
         }
     </style>
