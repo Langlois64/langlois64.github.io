@@ -2,42 +2,86 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Projets | Thomas Langlois</title>
+    <title>Projets professionnels | Thomas Langlois</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <style>
-        * { box-sizing: border-box; }
         :root {
+            --header-height: 50px;
             --bg-main: #0F1923;
             --bg-dark: #11111c;
             --text-light: #ffffff;
             --text-dark: #e5e5e5;
             --accent: #ff8c00;
             --card-bg: #16171a;
+            --card-border: #23262e;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
             margin: 0;
+            padding-top: var(--header-height);
             font-family: Verdana, sans-serif;
             background: var(--bg-main);
             color: var(--text-dark);
+            min-height: 100vh;
         }
 
-        /* TITRE */
-        h1 {
+        /* HEADER FIXE */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--header-height);
+            background: rgba(13, 13, 15, 0.92);
+            backdrop-filter: blur(6px);
+            transform: translateZ(0);
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 0 6%;
+            border-bottom: 1px solid var(--accent);
+            z-index: 999;
+        }
+
+        header a {
+            color: var(--text-light);
+            font-size: 0.95em;
+            text-decoration: none;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        header a:hover {
+            color: var(--accent);
+            transform: translateX(-3px);
+        }
+
+        /* EN-TÊTE DE PAGE */
+        .page-header {
             text-align: center;
-            font-size: 2.8em;
-            margin: 60px auto 60px;
+            padding: 48px 6% 36px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 4vw, 2.8em);
+            margin: 0 auto 24px;
             position: relative;
             display: inline-block;
             color: var(--text-light);
+            padding-bottom: 10px;
         }
 
         h1::after {
             content: "";
             position: absolute;
             left: 50%;
-            bottom: -10px;
+            bottom: 0;
             transform: translateX(-50%);
             width: 60%;
             height: 3px;
@@ -45,215 +89,298 @@
             border-radius: 2px;
         }
 
-        .title-wrapper {
-            text-align: center;
+        .page-intro {
+            font-size: 0.98em;
+            line-height: 1.65;
+            color: var(--text-dark);
+            margin: 0 auto;
+            max-width: 72ch;
         }
 
-        /* GRILLE */
+        /* GRILLE DES PROJETS */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 25px;
-            padding: 0 8% 80px;
-            max-width: 1980px;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 24px;
+            padding: 0 6% 80px;
+            max-width: 1400px;
             margin: 0 auto;
+            align-items: start;
         }
 
-        /* CARD */
+        /* CARTE */
         .project-card {
             background: var(--card-bg);
             border-radius: 12px;
-            overflow: hidden;
-            transition: 0.25s;
-            border: 1px solid #1f2024;
-            padding: 15px;
+            border: 1px solid var(--card-border);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
         }
 
         .project-card:hover {
-            transform: translateY(-6px);
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+        }
+
+        .project-card.open {
             border-color: var(--accent);
         }
 
-        .project-card img {
-            width: 100%;
-            aspect-ratio: 1/1;
-            object-fit: contain;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            background-color: #0f1923;
+        /* En-tête de carte (Titre + badge statut) */
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
         }
 
-        .project-main h3 {
-            margin: 0 0 6px;
+        .card-header h3 {
+            margin: 0;
+            font-size: 1.18em;
             color: var(--text-light);
         }
 
-        .project-card p {
-            font-size: 0.9em;
-            line-height: 1.4em;
+        .status-badge {
+            font-size: 0.72em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            background: rgba(255, 140, 0, 0.1);
         }
 
-        /* DÉTAILS (HOVER desktop / TAP mobile) */
-        .project-details {
-            margin-top: 10px;
-            font-size: 0.85em;
-            opacity: 0;
-            max-height: 0;
-            overflow: hidden;
-            transition: opacity 0.25s ease, max-height 0.3s ease;
+        /* Image de présentation 1:1 */
+        .card-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            border-radius: 8px;
+            background-color: var(--bg-main);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: block;
         }
-        
+
+        /* Accroche calibrée */
+        .card-summary {
+            margin: 0;
+            font-size: 0.9em;
+            line-height: 1.45;
+            min-height: 2.9em;
+            color: var(--text-dark);
+        }
+
+        /* Badges Outils & Compétences */
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            font-size: 0.74em;
+            color: var(--text-light);
+            background: #1e222b;
+            border: 1px solid #2e3440;
+            border-radius: 6px;
+            padding: 4px 8px;
+        }
+
+        /* Zone dépliable */
+        .project-details {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            font-size: 0.86em;
+            line-height: 1.55;
+            color: var(--text-dark);
+            border-top: 1px solid transparent;
+            transition: max-height 0.35s ease, opacity 0.25s ease, padding-top 0.25s ease, border-color 0.25s ease;
+        }
+
+        .project-card.open .project-details {
+            max-height: 700px;
+            opacity: 1;
+            padding-top: 12px;
+            border-top-color: #262a33;
+        }
+
+        .project-details p {
+            margin: 0 0 10px;
+        }
+
+        .project-details ul {
+            margin: 0 0 10px;
+            padding-left: 18px;
+        }
+
+        .project-details li {
+            margin-bottom: 5px;
+        }
+
+        .project-details a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .project-details a:hover {
+            color: #ffa733;
+        }
+
         .project-details img {
             width: 100%;
-            aspect-ratio: auto;
-            object-fit: contain;      
+            height: auto;
+            object-fit: contain;
             border-radius: 8px;
-            margin-bottom: 10px;
-        }
-        
-        .project-card:hover .project-details {
-            opacity: 1;
-            max-height: 220px;
-            overflow-y: auto;
-            padding-right: 6px;
-        }
-        .project-details::-webkit-scrollbar {
-            width: 10px;
-        }
-        
-        .project-details::-webkit-scrollbar-track {
-            background: rgba(15,25,35,0.45);
-            border-radius: 10px;
-        }
-        
-        .project-details::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, rgba(0,255,229,0.95), rgba(0,200,180,0.95));
-            border-radius: 10px;
-            border: 2px solid rgba(15,25,35,0.45);
+            margin: 8px 0 10px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: block;
         }
 
-        .project-details::-webkit-scrollbar-thumb:hover {
-            background: linear-gradient(180deg, rgba(102,255,240,1), rgba(0,230,200,1));
-        }
-
-        /* Firefox */
-        .project-details {
-            scrollbar-width: thin;
-            scrollbar-color: var(--accent) rgba(15,25,35,0.45);
-        }
-
-        .details-images {
-            display: flex;
-            gap: 10px;
-            margin-top: 12px;
-        }
-
-        .details-images img {
+        /* Bouton Voir les détails */
+        .toggle-btn {
+            margin-top: auto;
             width: 100%;
-            max-width: 90px;
-            border-radius: 8px;
-        }
-
-        /* Petit indicateur visuel invitant à taper sur mobile */
-        .tap-hint {
-            display: none;
-            font-size: 0.75em;
+            background: transparent;
             color: var(--accent);
-            margin-top: 8px;
-            opacity: 0.85;
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-family: inherit;
+            font-size: 0.86em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        /* ============================= */
-        /* RESPONSIVE - MOBILE */
-        /* ============================= */
+        .toggle-btn:hover {
+            background: rgba(255, 140, 0, 0.12);
+            box-shadow: 0 0 12px rgba(255, 140, 0, 0.22);
+        }
+
+        /* MOBILE */
         @media (max-width: 600px) {
-            h1 {
-                font-size: 2em;
-                margin: 35px auto 35px;
+            :root {
+                --header-height: 46px;
+            }
+            .page-header {
+                padding: 32px 5% 24px;
             }
             .projects-grid {
-                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                grid-template-columns: 1fr;
                 gap: 18px;
                 padding: 0 5% 50px;
             }
-            .tap-hint {
-                display: block;
-            }
         }
-        
     </style>
 </head>
 
 <body>
 
-    <div class="title-wrapper">
+    <header>
+        <a href="index.html">← Retour à l'accueil</a>
+    </header>
+
+    <section class="page-header">
         <h1>Projets professionnels</h1>
-    </div>
+        <p class="page-intro">
+            Sélection de projets réalisés dans le cadre de mon alternance en R&D électronique chez Multinnov. Certains visuels et détails techniques sont restreints pour des raisons de confidentialité client.
+        </p>
+    </section>
 
     <section class="projects-grid">
 
-        <!-- CARD 1 -->
-        <div class="project-card">
-            <div class="project-main">
+        <!-- CARD 1 : Mini-Rov -->
+        <article class="project-card">
+            <div class="card-header">
                 <h3>Mini-Rov</h3>
-                <img src="images/projets/non-autorisé.jpg">
-                <p>Conception d'un rover miniature étanche équipé d'une caméra frontale capable d'inspecter des tuyauteries de 20cm de diamètre.</p>
+                <span class="status-badge">Alphascan</span>
             </div>
-
-            <div class="project-details">     
-                <p>- Conception réalisée pour la société Alphascan. Malgré son statut de prototype unitaire, il a été utilisé à plusieurs reprises lors de missions, son format compact permettant d'inspecter des lieux inaccessible pour les Rovers plus classiques de Multinnov. Voici les grandes lignes de ce projet :
-                    <br>- Assemblage de l'électronique à bord.
-                    <br>- Écriture du firwmare embarqué.
-                    <br>- Conception du châssis en 3D.
-                    <br>- Montage complet du prototype.
-                </p>
+            <img class="card-img" src="images/projets/non-autorisé.jpg" alt="Visuel non autorisé pour le projet Mini-Rov">
+            <p class="card-summary">Rover miniature étanche à caméra frontale pour inspecter des conduits de 20 cm.</p>
+            <div class="card-tags">
+                <span class="tag">Électronique embarquée</span>
+                <span class="tag">Firmware</span>
+                <span class="tag">CAO 3D</span>
+                <span class="tag">Prototypage</span>
             </div>
-            <div class="tap-hint">Toucher pour voir les détails</div>
-        </div>
-
-        <!-- CARD 2 -->
-        <!--<div class="project-card">
-            <div class="project-main">
-                <h3>Émetteur vidéo analogique (VTX)</h3>
-                <img src="images/projets/non-autorisé.jpg" alt="Drone">
-                <p>Conception d'un émetteur vidéo analogique à intégrer dans des drones volants permettant au pilote d'avoir un retour vidéo.</p>
-            </div>
-
             <div class="project-details">
-                <p>
-                    /
-                </p>
-
-                <div class="details-images">
-                    <img src="images/drone_1.jpg">
-                    <img src="images/drone_2.jpg">
-                </div>
+                <p>Conception réalisée pour la société Alphascan. Malgré son statut de prototype unitaire, il a été utilisé à plusieurs reprises lors de missions, son format compact permettant d'inspecter des lieux inaccessibles pour les rovers plus classiques de Multinnov.</p>
+                <ul>
+                    <li>Assemblage de l'électronique à bord.</li>
+                    <li>Écriture du firmware embarqué.</li>
+                    <li>Conception du châssis en 3D.</li>
+                    <li>Montage complet du prototype.</li>
+                </ul>
             </div>
-        </div>-->
+            <button type="button" class="toggle-btn" aria-expanded="false">Voir les détails ▾</button>
+        </article>
 
-        <!-- CARD 3 -->
-        <div class="project-card">
-            <div class="project-main">
+        <!-- CARD 2 : VTX (désactivée pour le moment)
+        <article class="project-card">
+            <div class="card-header">
+                <h3>Émetteur vidéo (VTX)</h3>
+                <span class="status-badge">Multinnov</span>
+            </div>
+            <img class="card-img" src="images/projets/non-autorisé.jpg" alt="Émetteur vidéo analogique VTX">
+            <p class="card-summary">Émetteur vidéo analogique pour drones offrant un retour vidéo au pilote.</p>
+            <div class="card-tags">
+                <span class="tag">RF</span>
+                <span class="tag">Altium</span>
+                <span class="tag">PCB</span>
+            </div>
+            <div class="project-details">
+                <p>Détails à venir.</p>
+            </div>
+            <button type="button" class="toggle-btn" aria-expanded="false">Voir les détails ▾</button>
+        </article>
+        -->
+
+        <!-- CARD 3 : Module GPS -->
+        <article class="project-card">
+            <div class="card-header">
                 <h3>Module GPS</h3>
-                <img src="images/projets/GPS.jpg" alt="GPS">
-                <p>Conception d'une puce GPS à intégrer dans des drones volants permettant au pilote de suivre la position et l'orientation de sa machine en temps réel.</p>
+                <span class="status-badge">Drone Français</span>
             </div>
-
+            <img class="card-img" src="images/projets/GPS.jpg" alt="Module GPS conçu pour drones">
+            <p class="card-summary">Module GPS pour drones assurant le suivi de position et de cap en temps réel.</p>
+            <div class="card-tags">
+                <span class="tag">PCB multicouches</span>
+                <span class="tag">Impédance contrôlée</span>
+                <span class="tag">Betaflight</span>
+                <span class="tag">ArduPilot</span>
+            </div>
             <div class="project-details">
-                <p>
-                     - Conception réalisée pour la société Drone Français, il s'agit de mon premier projet mené à bien au sein de Multinnov. 
-                    Celui-ci m’a permis de découvrir la conception de PCB multicouches et la notion d'impédance contrôlée.
-                    <br>- J'ai également dû justifier mes décisions techniques (choix des composants) en fonction de leur disponibilité et de leur compatibilité avec Betaflight et Ardupilot.
-                    <br>- Acquisition de connaissances sur le fonctionnement des constellations satellitaires et les principes de la géolocalisation.
-                    <br>- Pour plus d'informations : <a href=https://dronefrancais.fr/produit/gps/">Fiche produit du GPS sur le site Drone Français</a>
-                </p>
-                <div class="details-images">
-                </div>
+                <p>Conception réalisée pour la société Drone Français. Il s'agit de mon premier projet mené à bien au sein de Multinnov, qui m'a permis d'aborder la conception de PCB multicouches et la notion d'impédance contrôlée.</p>
+                <ul>
+                    <li>Justification des choix techniques (composants) selon leur disponibilité et leur compatibilité avec Betaflight et ArduPilot.</li>
+                    <li>Acquisition de connaissances sur les constellations satellitaires et les principes de la géolocalisation.</li>
+                </ul>
+                <p>Pour plus d'informations : <a href="https://dronefrancais.fr/produit/gps/" target="_blank" rel="noopener">Voir la fiche produit sur le site Drone Français</a></p>
             </div>
-            <div class="tap-hint">Toucher pour voir les détails</div>
-        </div>
+            <button type="button" class="toggle-btn" aria-expanded="false">Voir les détails ▾</button>
+        </article>
 
     </section>
+
+    <script>
+        document.querySelectorAll('.toggle-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const card = btn.closest('.project-card');
+                const isOpen = card.classList.toggle('open');
+                btn.setAttribute('aria-expanded', isOpen);
+                btn.textContent = isOpen ? 'Masquer les détails ▴' : 'Voir les détails ▾';
+            });
+        });
+    </script>
 
 </body>
 </html>
