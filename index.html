@@ -371,6 +371,16 @@
             color: var(--text-light);
             font-size: 2em;
         }
+        #contact a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: opacity 0.2s ease, color 0.2s ease;
+        }
+        
+        #contact a:hover {
+            opacity: 0.85;
+        }
 
         /* RESPONSIVE */
         @media (min-width: 720px) {
