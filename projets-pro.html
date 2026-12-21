@@ -99,15 +99,16 @@
 
         /* GRILLE DES PROJETS */
         .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 24px;
             padding: 0 6% 80px;
             max-width: 1400px;
             margin: 0 auto;
-            align-items: start;
+            align-items: flex-start;
         }
-
+        
         /* CARTE */
         .project-card {
             background: var(--card-bg);
@@ -117,6 +118,9 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
+            width: calc((100% - 72px) / 4); /* 72px = 3 espaces de 24px */
+            min-width: 260px;
+            max-width: 310px;
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
         }
 
@@ -266,6 +270,14 @@
             box-shadow: 0 0 12px rgba(255, 140, 0, 0.22);
         }
 
+        /* TABLETTE */
+        @media (max-width: 1100px) {
+            .project-card {
+                width: calc((100% - 24px) / 2);
+                max-width: 340px;
+            }
+        }
+        
         /* MOBILE */
         @media (max-width: 600px) {
             :root {
@@ -275,9 +287,13 @@
                 padding: 32px 5% 24px;
             }
             .projects-grid {
-                grid-template-columns: 1fr;
                 gap: 18px;
                 padding: 0 5% 50px;
+            }
+            .project-card {
+                width: 100%;
+                min-width: 0;
+                max-width: none;
             }
         }
     </style>
@@ -302,7 +318,7 @@
         <article class="project-card">
             <div class="card-header">
                 <h3>Mini-Rov</h3>
-                <span class="status-badge">Alphascan</span>
+                <span class="status-badge">2026</span>
             </div>
             <img class="card-img" src="images/projets/non-autorisé.jpg" alt="Visuel non autorisé pour le projet Mini-Rov">
             <p class="card-summary">Rover miniature étanche à caméra frontale pour inspecter des conduits de 20 cm.</p>
@@ -348,7 +364,7 @@
         <article class="project-card">
             <div class="card-header">
                 <h3>Module GPS</h3>
-                <span class="status-badge">Drone Français</span>
+                <span class="status-badge">2025</span>
             </div>
             <img class="card-img" src="images/projets/GPS.jpg" alt="Module GPS conçu pour drones">
             <p class="card-summary">Module GPS pour drones assurant le suivi de position et de cap en temps réel.</p>
