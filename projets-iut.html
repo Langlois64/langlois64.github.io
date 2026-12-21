@@ -2,42 +2,86 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Projets IUT | Thomas Langlois</title>
+    <title>Projets universitaires | Thomas Langlois</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <style>
-        * { box-sizing: border-box; }
         :root {
+            --header-height: 50px;
             --bg-main: #0F1923;
             --bg-dark: #11111c;
-            --card-bg: #16171a;
             --text-light: #ffffff;
             --text-dark: #e5e5e5;
             --accent: #00ffe5;
+            --card-bg: #16171a;
+            --card-border: #23262e;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
             margin: 0;
+            padding-top: var(--header-height);
             font-family: Verdana, sans-serif;
             background: var(--bg-main);
             color: var(--text-dark);
+            min-height: 100vh;
         }
 
-        /* TITRE PAGE */
-        h1 {
+        /* HEADER FIXE */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--header-height);
+            background: rgba(13, 13, 15, 0.92);
+            backdrop-filter: blur(6px);
+            transform: translateZ(0);
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 0 6%;
+            border-bottom: 1px solid var(--accent);
+            z-index: 999;
+        }
+
+        header a {
+            color: var(--text-light);
+            font-size: 0.95em;
+            text-decoration: none;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        header a:hover {
+            color: var(--accent);
+            transform: translateX(-3px);
+        }
+
+        /* EN-TÊTE DE PAGE */
+        .page-header {
             text-align: center;
-            font-size: 2.8em;
-            margin: 60px auto 60px;
+            padding: 48px 6% 36px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 4vw, 2.8em);
+            margin: 0 auto 24px;
             position: relative;
             display: inline-block;
             color: var(--text-light);
+            padding-bottom: 10px;
         }
 
         h1::after {
             content: "";
             position: absolute;
             left: 50%;
-            bottom: -10px;
+            bottom: 0;
             transform: translateX(-50%);
             width: 60%;
             height: 3px;
@@ -45,25 +89,29 @@
             border-radius: 2px;
         }
 
-        .title-wrapper {
-            text-align: center;
+        .page-intro {
+            font-size: 0.98em;
+            line-height: 1.65;
+            color: var(--text-dark);
+            margin: 0 auto;
+            max-width: 72ch;
         }
-        
-        /* SECTION GLOBALE */
+
+        /* CONTENEUR GLOBAL */
         .iut-projects {
-            padding: 0 8% 80px;
-            max-width: 1980px;
+            padding: 0 5% 80px;
+            max-width: 1600px;
             margin: 0 auto;
         }
 
         /* BLOC ANNÉE */
         .year-block {
-            margin-bottom: 80px;
+            margin-bottom: 64px;
         }
 
         .year-block h2 {
-            font-size: 2em;
-            margin-bottom: 25px;
+            font-size: 1.8em;
+            margin: 0 0 24px;
             color: var(--text-light);
             position: relative;
             padding-bottom: 10px;
@@ -80,315 +128,493 @@
             opacity: 0.6;
         }
 
-        /* GRILLE DE PROJETS */
+        /* GRILLE DES PROJETS (4 cartes/ligne, alignées à gauche) */
         .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            gap: 20px;
+            align-items: flex-start;
         }
 
-        /* CARD */
+        /* CARTE */
         .project-card {
             background: var(--card-bg);
             border-radius: 12px;
-            padding: 15px;
-            border: 1px solid #1f2024;
-            transition: 0.25s;
-            overflow: hidden;
+            border: 1px solid var(--card-border);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: calc((100% - 60px) / 4); /* 60px = 3 espaces de 20px */
+            min-width: 240px;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
         }
 
         .project-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+        }
+
+        .project-card.open {
             border-color: var(--accent);
         }
 
-        .project-card img {
-            width: 100%;
-            aspect-ratio: 1 / 1;      
-            object-fit: contain;      
-            border-radius: 8px;
-            margin-bottom: 10px;
-            background-color: #0f1923; 
+        /* En-tête de carte (Titre + badge) */
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
         }
 
-
-        .project-card h3 {
-            margin: 0 0 6px;
+        .card-header h3 {
+            margin: 0;
+            font-size: 1.15em;
             color: var(--text-light);
         }
 
-        .project-card p {
-            font-size: 0.9em;
-            line-height: 1.4em;
+        .status-badge {
+            font-size: 0.72em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            background: rgba(0, 255, 229, 0.1);
         }
 
-        /* DÉTAILS AU SURVOL */
-        .project-details {
-            margin-top: 10px;
-            font-size: 0.85em;
-            opacity: 0;
-            max-height: 0;
-            overflow: hidden;
-            transition: opacity 0.25s ease, max-height 0.3s ease;
+        /* Image de présentation 1:1 */
+        .card-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            border-radius: 8px;
+            background-color: var(--bg-main);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: block;
         }
+
+        /* Accroche calibrée */
+        .card-summary {
+            margin: 0;
+            font-size: 0.9em;
+            line-height: 1.45;
+            min-height: 2.9em;
+            color: var(--text-dark);
+        }
+
+        /* Badges Outils & Compétences */
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            font-size: 0.74em;
+            color: var(--text-light);
+            background: #1e222b;
+            border: 1px solid #2e3440;
+            border-radius: 6px;
+            padding: 4px 8px;
+        }
+
+        /* Zone dépliable */
+        .project-details {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            font-size: 0.86em;
+            line-height: 1.55;
+            color: var(--text-dark);
+            border-top: 1px solid transparent;
+            transition: max-height 0.35s ease, opacity 0.25s ease, padding-top 0.25s ease, border-color 0.25s ease;
+        }
+
+        .project-card.open .project-details {
+            max-height: 1200px;
+            opacity: 1;
+            padding-top: 12px;
+            border-top-color: #262a33;
+        }
+
+        .project-details p {
+            margin: 0 0 10px;
+        }
+
+        .project-details ul {
+            margin: 0 0 10px;
+            padding-left: 18px;
+        }
+
+        .project-details li {
+            margin-bottom: 5px;
+        }
+
+        .project-details a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .project-details a:hover {
+            color: #70fff0;
+        }
+
         .project-details img {
             width: 100%;
-            aspect-ratio: auto;
-            object-fit: contain;      
+            height: auto;
+            object-fit: contain;
             border-radius: 8px;
-            margin-bottom: 10px;
-        }
-        .project-card:hover .project-details {
-            opacity: 1;
-            max-height: 220px;
-            overflow-y: auto;
-            padding-right: 6px;
-        }
-        
-        /* Scrollbar styles for project details (WebKit + Firefox) */
-        .project-details::-webkit-scrollbar {
-            width: 10px;
-        }
-        
-        .project-details::-webkit-scrollbar-track {
-            background: rgba(15,25,35,0.45);
-            border-radius: 10px;
+            margin: 8px 0 10px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: block;
         }
 
-        .project-details::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, rgba(0,255,229,0.95), rgba(0,200,180,0.95));
-            border-radius: 10px;
-            border: 2px solid rgba(15,25,35,0.45);
-        }
-
-        .project-details::-webkit-scrollbar-thumb:hover {
-            background: linear-gradient(180deg, rgba(102,255,240,1), rgba(0,230,200,1));
-        }
-
-        /* Firefox */
-        .project-details {
-            scrollbar-width: thin;
-            scrollbar-color: var(--accent) rgba(15,25,35,0.45);
-        }
-
-        /* Petit indicateur visuel invitant à taper sur mobile */
-        .tap-hint {
-            display: none;
-            font-size: 0.75em;
+        /* Bouton Voir les détails */
+        .toggle-btn {
+            margin-top: auto;
+            width: 100%;
+            background: transparent;
             color: var(--accent);
-            margin-top: 8px;
-            opacity: 0.85;
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-family: inherit;
+            font-size: 0.86em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
         }
 
-        /* ============================= */
-        /* RESPONSIVE - MOBILE */
-        /* ============================= */
+        .toggle-btn:hover {
+            background: rgba(0, 255, 229, 0.12);
+            box-shadow: 0 0 12px rgba(0, 255, 229, 0.22);
+        }
+
+        /* TABLETTE LARGE : 3 cartes/ligne */
+        @media (max-width: 1180px) {
+            .project-card {
+                width: calc((100% - 40px) / 3);
+            }
+        }
+
+        /* TABLETTE : 2 cartes/ligne */
+        @media (max-width: 900px) {
+            .project-card {
+                width: calc((100% - 20px) / 2);
+            }
+        }
+
+        /* MOBILE : 1 carte/ligne */
         @media (max-width: 600px) {
-            h1 {
-                font-size: 2em;
-                margin: 35px auto 35px;
+            :root {
+                --header-height: 46px;
+            }
+            .page-header {
+                padding: 32px 5% 24px;
             }
             .iut-projects {
                 padding: 0 5% 50px;
             }
             .year-block {
-                margin-bottom: 50px;
+                margin-bottom: 48px;
             }
             .year-block h2 {
                 font-size: 1.4em;
             }
             .projects-grid {
-                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
                 gap: 18px;
             }
-            .tap-hint {
-                display: block;
+            .project-card {
+                width: 100%;
+                min-width: 0;
             }
         }
     </style>
 </head>
 
 <body>
-    <div class="title-wrapper">
+
+    <header>
+        <a href="index.html">← Retour à l'accueil</a>
+    </header>
+
+    <section class="page-header">
         <h1>Projets universitaires</h1>
-    </div>
-    
+        <p class="page-intro">
+            Ensemble des Situations d'Apprentissage et d'Évaluation (SAÉ) et concours de robotique réalisés au cours de mon BUT GEII à l'IUT Grand Ouest Normandie, classés de la 3ᵉ à la 1ʳᵉ année.
+        </p>
+    </section>
+
     <section class="iut-projects">
+
         <!-- 3E ANNÉE -->
         <div class="year-block">
             <h2>BUT GEII - 3ᵉ année</h2>
-
             <div class="projects-grid">
-                
-                <div class="project-card">
-                    <h3>Concours de robotique</h3>
-                    <img src="images/projets/cachan_voiture.jpg">
-                    <p>Conception d'une voiture autonome format 1/10ème.</p>
 
-                    <div class="project-details">
-                        - HARDWARE : Conception de carte hat jetson.
-                        <br>- FIRWMARE : Programmation d’un microcontrôleur STM32 en langage C.
-                        <br>- SOFTWARE : algorithme évitement jetson nano
+                <article class="project-card">
+                    <div class="card-header">
+                        <h3>Concours de robotique</h3>
+                        <span class="status-badge">Concours</span>
                     </div>
-                    <div class="tap-hint">Toucher pour voir les détails</div>
-                </div>
-
-                <div class="project-card">
-                    <h3>SAÉ 8 : Chariot AMR</h3>
-                    <img src="images/projets/sherpa.jpg">
-                    <p>Cartographie et planification de missions avec un chariot AMR SHERPA-B</p>
-
-                    <div class="project-details">
-                        - Réalisitation d'une cartographie de la rue intérieure de l'IUT.
-                        <br>- Planification de mission : transport de charge utilse entre différents gravitaires tout en évitant de potentiels obstacles (comme des humains).
+                    <img class="card-img" src="images/projets/cachan_voiture.jpg" alt="Voiture autonome format 1/10e pour le concours de robotique">
+                    <p class="card-summary">Conception d'une voiture autonome 1/10ᵉ pilotée par STM32 et Jetson Nano.</p>
+                    <div class="card-tags">
+                        <span class="tag">STM32 (C)</span>
+                        <span class="tag">Jetson Nano</span>
+                        <span class="tag">PCB HAT</span>
                     </div>
-                    <div class="tap-hint">Toucher pour voir les détails</div>
-                </div>
+                    <div class="project-details">
+                        <ul>
+                            <li><strong>Hardware :</strong> conception d'une carte HAT Jetson.</li>
+                            <li><strong>Firmware :</strong> programmation d'un microcontrôleur STM32 en langage C.</li>
+                            <li><strong>Software :</strong> algorithme d'évitement d'obstacles sur Jetson Nano.</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="toggle-btn" aria-expanded="false">Voir les détails ▾</button>
+                </article>
+
+                <article class="project-card">
+                    <div class="card-header">
+                        <h3>Chariot AMR</h3>
+                        <span class="status-badge">SAÉ 8</span>
+                    </div>
+                    <img class="card-img" src="images/projets/sherpa.jpg" alt="Chariot AMR SHERPA-B">
+                    <p class="card-summary">Cartographie et planification de missions sur un chariot AMR SHERPA-B.</p>
+                    <div class="card-tags">
+                        <span class="tag">AMR</span>
+                        <span class="tag">Cartographie</span>
+                        <span class="tag">Navigation autonome</span>
+                    </div>
+                    <div class="project-details">
+                        <ul>
+                            <li>Réalisation d'une cartographie de la rue intérieure de l'IUT.</li>
+                            <li>Planification de mission : transport de charge utile entre différents gravitaires tout en évitant les obstacles (dont les humains).</li>
+                        </ul>
+                    </div>
+                    <button type="button" class="toggle-btn" aria-expanded="false">Voir les détails ▾</button>
+                </article>
+
             </div>
         </div>
+
         <!-- 2E ANNÉE -->
         <div class="year-block">
             <h2>BUT GEII - 2ᵉ année</h2>
-
             <div class="projects-grid">
 
-                <div class="project-card">
-                    <h3>SAÉ 7 : Robotique industrielle</h3>
-                    <img src="images/projets/staubli.jpg">
-                    <p>Développement d'une application en VAL3 permettant de contrôler un bras robotique Staubli 6 axes.</p>
-
-                    <div class="project-details">
-                        - Réalisation d'un programme de démo permettant à un visiteur de jouer au morpion contre le robot durant les journées portes-ouvertes de l'IUT. Le robot place toutes les pièces sur le plateau, le joueur choisit quelle case jouer via une IHM sur le contrôleur.
-                        <br>- Voir le robot en action : <a href=https://drive.google.com/file/d/1cF2BNtxLfFRFd0GygAF-iSGu8oL9PyKr/view?usp=sharing>lien google drive</a>
-                        <br>- Conception des pièces 3D (Supports de la goutière, plateau).
-                        <br>- Écriture d'un compte-rendu / sujet de TP pour les futurs étudiants qui seront amenés à travailler sur le robot.
+                <article class="project-card">
+                    <div class="card-header">
+                        <h3>Robotique industrielle</h3>
+                        <span class="status-badge">SAÉ 7</span>
                     </div>
-                    <div class="tap-hint">Toucher pour voir les détails</div>
-                </div>
-
-                
-                <div class="project-card">
-                    <h3>SAÉ 6 : Programmation d’automate</h3>
-                    <img src="images/projets/automate.jpg">
-                    <p>Progammation via Codesys d'une station de mesures pilotée par un automate Wago.</p>
-
-                    <div class="project-details">
-                        Programmation du GPN (Graphe de Production Normale) de la station, des modes de marche et d'arrêt, de la surveillance et de de l'analyse de défaillance en utilisant le langage GRAFCET et LADDER.
+                    <img class="card-img" src="images/projets/staubli.jpg" alt="Bras robotique Stäubli 6 axes">
+                    <p class="card-summary">Pilotage d'un bras robotique Stäubli 6 axes via une application en VAL3.</p>
+                    <div class="card-tags">
+                        <span class="tag">VAL3</span>
+                        <span class="tag">Stäubli</span>
+                        <span class="tag">CAO 3D</span>
+                        <span class="tag">IHM</span>
                     </div>
-                    <div class="tap-hint">Toucher pour voir les détails</div>
-                </div>
-
-                <div class="project-card">
-                    <h3>SAÉ 5 : Armoire électrique</h3>
-                    <img src="images/projets/armoire.jpg">
-                    <p>Réalisation d’une armoire industrielle afin de piloter un moteur asynchrone.</p>
-
                     <div class="project-details">
-                        Création de schéma avec WinRelais.
-                        <img src="images/projets/armoire_schéma.png">
-                        Lecture de schémas, création de schémas électriques avec WinRelais, câblage, respect des normes de sécurité
-                        et programmation du variateur de vitesse.
+                        <p>Réalisation d'un programme de démonstration permettant aux visiteurs de jouer au morpion contre le robot durant les journées portes ouvertes de l'IUT. Le robot place les pièces sur le plateau et le joueur choisit sa case via une IHM sur le contrôleur.</p>
+                        <ul>
+                            <li>Conception des pièces 3D (supports de la gouttière, plateau).</li>
+                            <li>Rédaction d'un compte rendu / sujet de TP pour les futurs étudiants.</li>
+                        </ul>
+                        <p><a href="https://drive.google.com/file/d/1cF2BNtxLfFRFd0GygAF-iSGu8oL9PyKr/view?usp=sharing" target="_blank" rel="noopener">Voir la vidéo de démonstration</a></p>
                     </div>
-                    <div class="tap-hint">Toucher pour voir les détails</div>
-                </div>
+                    <button type="button" class="toggle-btn" aria-expanded="false">Voir les détails ▾</button>
+                </article>
 
-                <div class="project-card">
-                    <h3>SAÉ 4 : UAD station météo</h3>
-                    <img src="images/projets/UAD.jpg">
-                    <p>Système de génération, d'acquisition et de stockage de données météorologiques simulées.</p>
-
+                <article class="project-card">
+                    <div class="card-header">
+                        <h3>Programmation d'automate</h3>
+                        <span class="status-badge">SAÉ 6</span>
+                    </div>
+                    <img class="card-img" src="images/projets/automate.jpg" alt="Station de mesures pilotée par automate WAGO">
+                    <p class="card-summary">Programmation sous CODESYS d'une station de mesures sur automate WAGO.</p>
+                    <div class="card-tags">
+                        <span class="tag">CODESYS</span>
+                        <span class="tag">WAGO</span>
+                        <span class="tag">GRAFCET</span>
+                        <span class="tag">LADDER</span>
+                    </div>
                     <div class="project-details">
-                        Ce système est composé de 3 élements principaux : 
-                        <br>- La carte SIMCAP (SIMulation CAPteurs), qui génère 4 signaux météorologiques : température intérieure, extérieure, vitesse et direction du vent.
-                        <br>- La carte MICAP (MIse en forme CApteurs), qui filtre et traite les signaux avant de les convertir en données numériques.
-                        <img src="images/projets/PCB_MICAP.jpg">
-                        <img src="images/projets/MICAP.jpg">
-                        <br>- Une Pi 3, qui récupère les données traitées via I2C pour les délivrer à l'utilisateur sous différentes formes (tableau CSV, affichage sur écran tactile, page web host sur un serveur local, liaison TTL avec un pc).
+                        <p>Programmation du GPN (Graphe de Production Normale) de la station, des modes de marche et d'arrêt, de la surveillance et de l'analyse de défaillance en utilisant les langages GRAFCET et LADDER.</p>
                     </div>
-                    <div class="tap-hint">Toucher pour voir les détails</div>
-                </div>
+                    <button type="button" class="toggle-btn" aria-expanded="false">Voir les détails ▾</button>
+                </article>
+
+                <article class="project-card">
+                    <div class="card-header">
+                        <h3>Armoire électrique</h3>
+                        <span class="status-badge">SAÉ 5</span>
+                    </div>
+                    <img class="card-img" src="images/projets/armoire.jpg" alt="Armoire électrique industrielle">
+                    <p class="card-summary">Réalisation d'une armoire électrique industrielle pour moteur asynchrone.</p>
+                    <div class="card-tags">
+                        <span class="tag">WinRelais</span>
+                        <span class="tag">Câblage</span>
+                        <span class="tag">Variateur</span>
+                    </div>
+                    <div class="project-details">
+                        <p>Lecture et création de schémas électriques avec WinRelais, câblage, respect des normes de sécurité et programmation du variateur de vitesse.</p>
+                        <img src="images/projets/armoire_schéma.png" alt="Schéma électrique réalisé sous WinRelais">
+                    </div>
+                    <button type="button" class="toggle-btn" aria-expanded="false">Voir les détails ▾</button>
+                </article>
+
+                <article class="project-card">
+                    <div class="card-header">
+                        <h3>UAD station météo</h3>
+                        <span class="status-badge">SAÉ 4</span>
+                    </div>
+                    <img class="card-img" src="images/projets/UAD.jpg" alt="Station météo simulée UAD">
+                    <p class="card-summary">Système embarqué de simulation, d'acquisition et d'export de données météo.</p>
+                    <div class="card-tags">
+                        <span class="tag">Raspberry Pi 3</span>
+                        <span class="tag">I2C</span>
+                        <span class="tag">Traitement signal</span>
+                        <span class="tag">PCB</span>
+                    </div>
+                    <div class="project-details">
+                        <p>Ce système est composé de 3 éléments principaux :</p>
+                        <ul>
+                            <li><strong>Carte SIMCAP</strong> (SIMulation CAPteurs) : génère 4 signaux météorologiques (température intérieure, extérieure, vitesse et direction du vent).</li>
+                            <li><strong>Carte MICAP</strong> (MIse en forme CAPteurs) : filtre et traite les signaux avant de les convertir en données numériques.</li>
+                            <li><strong>Raspberry Pi 3</strong> : récupère les données via I2C et les restitue sous plusieurs formes (tableau CSV, écran tactile, page web hébergée sur serveur local, liaison TTL vers un PC).</li>
+                        </ul>
+                        <img src="images/projets/PCB_MICAP.jpg" alt="PCB de la carte MICAP">
+                        <img src="images/projets/MICAP.jpg" alt="Carte MICAP assemblée">
+                    </div>
+                    <button type="button" class="toggle-btn" aria-expanded="false">Voir les détails ▾</button>
+                </article>
+
             </div>
         </div>
 
         <!-- 1RE ANNÉE -->
         <div class="year-block">
             <h2>BUT GEII - 1ʳᵉ année</h2>
-
             <div class="projects-grid">
-                <div class="project-card">
-                    <h3>Concours de robotique</h3>
-                    <img src="images/projets/cachan_robot.jpg">
-                    <p>Conception d'une version miniature améliorée des robots Linéa.</p>
 
-                    <div class="project-details">
-                        - Conception d'un circuit imprimé intégrant de nouveaux capteurs de suivi de ligne, une nouvelle alimentation ainsi que des encodeurs.
-                        <br>- Programmation d’un microcontrôleur PIC18F2520 en langage C, basée sur une logique séquentielle, afin de répondre aux différents défis proposés.
-                        <br>- Complément : <a href=https://iut-grand-ouest-normandie.unicaen.fr/concours-de-robotique-cachan-2025-une-belle-performance-pour-le-departement-de-geii/">article de l'IUT sur le concours Cachan 2025.</a>
+                <article class="project-card">
+                    <div class="card-header">
+                        <h3>Concours de robotique</h3>
+                        <span class="status-badge">Concours</span>
                     </div>
-                    <div class="tap-hint">Toucher pour voir les détails</div>
-                </div>
-
-                <div class="project-card">
-                    <h3>SAÉ 3 : Feu tricolore</h3>
-                    <img src="images/projets/feu_tricolore.jpg">
-                    <p>Automatisation d’un carrefour routier.</p>
-    
-                    <div class="project-details">
-                        - La carte "feu" est branchée à un automate Zélio et lui sert de sortie. L'automate a été programmé afin de gérer les temps de cycles ainsi que les défauts (si trop de LEDs sont éteintes sur la carte) comme avec un véritable feu de signalisation.
-                        <br> La carte "feu" :
-                        <img src="images/projets/leds.png">
-                        <br>- Ajout d'une carte électronique équipée d'un module bluetooth HC05 afin de simuler l'attente d'un bus devant un feu rouge. On réduit la durée de ce dernier afin d’améliorer la fluidité des services de transport public.
-                        <br> La carte "bluetooth" :
-                        <img src="images/projets/bluetooth.png">
-                        <br>- Développement d'une petite application Android afin de communiquer avec le module bluetooth via un smartphone.
+                    <img class="card-img" src="images/projets/cachan_robot.jpg" alt="Robot miniature pour le concours Cachan 2025">
+                    <p class="card-summary">Version miniature améliorée d'un robot suiveur de ligne sur PIC18F2520.</p>
+                    <div class="card-tags">
+                        <span class="tag">PIC18F2520</span>
+                        <span class="tag">Langage C</span>
+                        <span class="tag">PCB</span>
+                        <span class="tag">Encodeurs</span>
                     </div>
-                    <div class="tap-hint">Toucher pour voir les détails</div>
-                </div>
-
-                <div class="project-card">
-                    <h3>SAÉ 2 : Linéa</h3>
-                    <img src="images/projets/linea_robot.jpeg">
-                    <p>Conception d'un robot suiveur de ligne.</p>
-
                     <div class="project-details">
-                        Objectifs : 
-                        <br>- Concevoir, fabriquer, mettre au point 2 carte, l'une
-                        permettant la commande de 2 moteurs à courant
-                        continu via ponts en H et l'autre permettant au robot
-                        de suivre une ligne via capteurs optiques réflectifs.
-                        <br> Carte "puissance" : 
-                        <img src="images/projets/puissance.png">
-                        <br> Carte "détection" : 
-                        <img src="images/projets/detection.png">
-                        <br>- Programmation d’un microcontrôleur PIC18F2520 en langage C, basée sur une logique séquentielle, permettant de
-                        mettre en œuvre le robot afin de répondre aux différentes demandes.
-                        
+                        <ul>
+                            <li>Conception d'un circuit imprimé intégrant de nouveaux capteurs de suivi de ligne, une nouvelle alimentation et des encodeurs.</li>
+                            <li>Programmation d'un microcontrôleur PIC18F2520 en langage C, basée sur une logique séquentielle, afin de répondre aux différents défis proposés.</li>
+                        </ul>
+                        <p><a href="https://iut-grand-ouest-normandie.unicaen.fr/concours-de-robotique-cachan-2025-une-belle-performance-pour-le-departement-de-geii/" target="_blank" rel="noopener">Lire l'article de l'IUT sur le concours Cachan 2025</a></p>
                     </div>
-                    <div class="tap-hint">Toucher pour voir les détails</div>
-                </div>
+                    <button type="button" class="toggle-btn" aria-expanded="false">Voir les détails ▾</button>
+                </article>
 
-                <div class="project-card">
-                    <h3>SAÉ 1 : Pilomo</h3>
-                    <img src="images/projets/pilomo_robot.png">
-                    <p>Projet d’initiation à la robotique mobile.</p>
-
+                <article class="project-card">
+                    <div class="card-header">
+                        <h3>Feu tricolore</h3>
+                        <span class="status-badge">SAÉ 3</span>
+                    </div>
+                    <img class="card-img" src="images/projets/feu_tricolore.jpg" alt="Système automatisé de feu tricolore">
+                    <p class="card-summary">Automatisation d'un carrefour routier avec priorité bus via Bluetooth.</p>
+                    <div class="card-tags">
+                        <span class="tag">Zelio</span>
+                        <span class="tag">Bluetooth HC-05</span>
+                        <span class="tag">Android</span>
+                    </div>
                     <div class="project-details">
-                        Objectifs :
-                        <br>- Concevoir, fabriquer, mettre au point une carte
-                        permettant la commande de 2 moteurs à courant
-                        continu via MOSFETs.
-                        <img src="images/projets/proteus_puissance_pilomo.PNG">
-                        <br>- Programmation de l'arduino nano (langage C++) permettant de
-                        mettre en œuvre le robot afin de répondre aux
-                        différentes demandes.
+                        <ul>
+                            <li><strong>Carte « feu » :</strong> reliée en sortie d'un automate Zelio programmé pour gérer les cycles et la détection de défauts (si trop de LED sont éteintes).</li>
+                            <li><strong>Carte Bluetooth :</strong> équipée d'un module HC-05 pour simuler l'attente d'un bus et réduire la durée du feu rouge.</li>
+                            <li><strong>Application Android :</strong> communication sans fil avec le module Bluetooth depuis un smartphone.</li>
+                        </ul>
+                        <img src="images/projets/leds.png" alt="Carte feu tricolore">
+                        <img src="images/projets/bluetooth.png" alt="Carte Bluetooth HC-05">
                     </div>
-                    <div class="tap-hint">Toucher pour voir les détails</div>
-                </div>
+                    <button type="button" class="toggle-btn" aria-expanded="false">Voir les détails ▾</button>
+                </article>
+
+                <article class="project-card">
+                    <div class="card-header">
+                        <h3>Linéa</h3>
+                        <span class="status-badge">SAÉ 2</span>
+                    </div>
+                    <img class="card-img" src="images/projets/linea_robot.jpeg" alt="Robot suiveur de ligne Linéa">
+                    <p class="card-summary">Conception et programmation d'un robot suiveur de ligne sur PIC18F2520.</p>
+                    <div class="card-tags">
+                        <span class="tag">PIC18F2520</span>
+                        <span class="tag">Langage C</span>
+                        <span class="tag">Pont en H</span>
+                        <span class="tag">PCB</span>
+                    </div>
+                    <div class="project-details">
+                        <ul>
+                            <li>Conception, fabrication et mise au point de 2 cartes : commande de 2 moteurs CC via ponts en H (puissance) et suivi de ligne via capteurs optiques réflectifs (détection).</li>
+                            <li>Programmation d'un microcontrôleur PIC18F2520 en langage C basée sur une logique séquentielle.</li>
+                        </ul>
+                        <img src="images/projets/puissance.png" alt="Carte puissance du robot Linéa">
+                        <img src="images/projets/detection.png" alt="Carte détection du robot Linéa">
+                    </div>
+                    <button type="button" class="toggle-btn" aria-expanded="false">Voir les détails ▾</button>
+                </article>
+
+                <article class="project-card">
+                    <div class="card-header">
+                        <h3>Pilomo</h3>
+                        <span class="status-badge">SAÉ 1</span>
+                    </div>
+                    <img class="card-img" src="images/projets/pilomo_robot.png" alt="Robot mobile Pilomo">
+                    <p class="card-summary">Initiation à la robotique mobile : carte moteur MOSFET et Arduino Nano.</p>
+                    <div class="card-tags">
+                        <span class="tag">Arduino Nano</span>
+                        <span class="tag">C++</span>
+                        <span class="tag">MOSFET</span>
+                        <span class="tag">Proteus</span>
+                    </div>
+                    <div class="project-details">
+                        <ul>
+                            <li>Conception, fabrication et mise au point d'une carte permettant la commande de 2 moteurs à courant continu via MOSFETs.</li>
+                            <li>Programmation de l'Arduino Nano en C++ pour répondre aux différents besoins du cahier des charges.</li>
+                        </ul>
+                        <img src="images/projets/proteus_puissance_pilomo.PNG" alt="Schéma Proteus de la carte puissance Pilomo">
+                    </div>
+                    <button type="button" class="toggle-btn" aria-expanded="false">Voir les détails ▾</button>
+                </article>
 
             </div>
         </div>
 
     </section>
+
+    <script>
+        document.querySelectorAll('.toggle-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const card = btn.closest('.project-card');
+                const isOpen = card.classList.toggle('open');
+                btn.setAttribute('aria-expanded', isOpen);
+                btn.textContent = isOpen ? 'Masquer les détails ▴' : 'Voir les détails ▾';
+            });
+        });
+    </script>
 
 </body>
 </html>
