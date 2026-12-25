@@ -370,16 +370,17 @@
             <p class="card-summary">Réseau de caméras ESP32 dédié à la surveillance et à l'observation.</p>
             <div class="card-tags">
                 <span class="tag">ESP32-S3</span>
-                <span class="tag">Flask</span>
-                <span class="tag">Python</span>
                 <span class="tag">C++</span>
+                <span class="tag">Python</span>
+                <span class="tag">Flask</span>
             </div>
             <div class="project-details">
                 <p>Déploiement de modules compacts <strong>XIAO ESP32S3 Sense</strong> (caméra et microphone) centralisés sur une interface web hébergée par un serveur Flask.</p>
                 <img src="images/projets/IHM_supervision.png" alt="Interface web de supervision des caméras ESP32">
                 <ul>
-                    <li><strong>Observation animale :</strong> suivi des aquariums et terrariums, réalisation de timelapses et étude des habitudes.</li>
-                    <li><strong>Sécurité :</strong> modules installés devant les portes d'entrée, dont deux équipés d'une sortie audio pour servir d'interphones.</li>
+                    <li><strong>Audio bidirectionnel :</strong> intégration de la sortie audio (haut-parleur) pour une fonction d'interphone sur la caméra principale.</li>
+                    <li><strong>Stabilité embarquée :</strong> gestion par mutex du bus I2S pour éviter les crashs et optimisation des flux audio/vidéo.</li>
+                    <li><strong>Usages :</strong> observation animale (aquariums, terrariums, timelapses) et sécurité aux portes d'entrée.</li>
                 </ul>
             </div>
             <button type="button" class="toggle-btn" aria-expanded="false">Voir les détails ▾</button>
