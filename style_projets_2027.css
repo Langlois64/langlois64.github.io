@@ -302,7 +302,7 @@ h1::after {
     background: #1e222b;
     border: none;
     border-radius: 0;
-    padding: 5px 10px;
+    padding: 4px 8px;
     clip-path: polygon(
         var(--chamfer-tag) 0,
         calc(100% - var(--chamfer-tag)) 0,
@@ -415,7 +415,7 @@ h1::after {
 }
 
 .toggle-btn:hover::before {
-    background: var(--accent-soft);
+    background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--card-bg);
 }
 
 .toggle-btn:hover {
