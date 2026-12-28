@@ -29,6 +29,11 @@
             --text-light: #ffffff;
             --accent: #25CC68;
             --card-border: #11111c;
+
+            /* Tailles des chanfreins à 45° */
+            --chamfer-card: 14px;
+            --chamfer-sm: 8px;
+            --chamfer-chip: 6px;
         }
 
         * {
@@ -131,7 +136,17 @@
             width: 18vw;
             max-width: 260px;
             min-width: 140px;
-            border-radius: 12px;
+            border-radius: 0;
+            clip-path: polygon(
+                var(--chamfer-card) 0,
+                calc(100% - var(--chamfer-card)) 0,
+                100% var(--chamfer-card),
+                100% calc(100% - var(--chamfer-card)),
+                calc(100% - var(--chamfer-card)) 100%,
+                var(--chamfer-card) 100%,
+                0 calc(100% - var(--chamfer-card)),
+                0 var(--chamfer-card)
+            );
         }
         h1 {
             font-size: clamp(1.8rem, 4vw, 2.8rem);
@@ -146,25 +161,59 @@
             max-width: 60ch;
             margin-top: 10px;
         }
+
+        /* BOUTON CV (chanfreiné avec bordure nette via ::before) */
         .cat-btn-cv {
+            position: relative;
             display: block;
             width: 50%;
             text-align: center;
             text-decoration: underline;
             text-underline-offset: 4px;
-            border: 3px solid var(--accent);
-            padding: 12px 25px;
-            border-radius: 10px;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 0;
             color: var(--text-light);
             font-size: 1em;
             cursor: pointer;
             margin-top: 15px;
-            background-color: transparent;
-            transition: box-shadow 0.25s ease, background-color 0.25s ease;
-        }  
+            background-color: var(--accent); /* Couleur de la bordure */
+            z-index: 1;
+            clip-path: polygon(
+                var(--chamfer-sm) 0,
+                calc(100% - var(--chamfer-sm)) 0,
+                100% var(--chamfer-sm),
+                100% calc(100% - var(--chamfer-sm)),
+                calc(100% - var(--chamfer-sm)) 100%,
+                var(--chamfer-sm) 100%,
+                0 calc(100% - var(--chamfer-sm)),
+                0 var(--chamfer-sm)
+            );
+            transition: filter 0.25s ease;
+        }
+        .cat-btn-cv::before {
+            content: "";
+            position: absolute;
+            inset: 2px;
+            background: var(--bg-dark);
+            z-index: -1;
+            clip-path: polygon(
+                var(--chamfer-sm) 0,
+                calc(100% - var(--chamfer-sm)) 0,
+                100% var(--chamfer-sm),
+                100% calc(100% - var(--chamfer-sm)),
+                calc(100% - var(--chamfer-sm)) 100%,
+                var(--chamfer-sm) 100%,
+                0 calc(100% - var(--chamfer-sm)),
+                0 var(--chamfer-sm)
+            );
+            transition: background 0.25s ease;
+        }
+        .cat-btn-cv:hover::before {
+            background: linear-gradient(rgba(37, 204, 104, 0.14), rgba(37, 204, 104, 0.14)), var(--bg-dark);
+        }
         .cat-btn-cv:hover {
-            background-color: rgba(37, 204, 104, 0.12);
-            box-shadow: 0 0 18px rgba(37, 204, 104, 0.35);
+            filter: drop-shadow(0 0 12px rgba(37, 204, 104, 0.35));
         }
 
         /* ABOUT ME */
@@ -193,30 +242,60 @@
             margin: 0;
         }
 
-        /* Cartes de la section À propos */
+        /* Cartes de la section À propos — 4 coins coupés à 45° */
         #bio-random, #stack-tech, #exp-pro, #formation {
-            border-radius: 12px;
-            padding: 14px 16px;
+            position: relative;
+            border-radius: 0;
+            border: none;
+            padding: 16px 18px;
             display: flex;
             flex-direction: column;
             flex: 1 1 auto;
             min-height: 0;
             overflow: auto;
+            z-index: 1;
+            clip-path: polygon(
+                var(--chamfer-card) 0,
+                calc(100% - var(--chamfer-card)) 0,
+                100% var(--chamfer-card),
+                100% calc(100% - var(--chamfer-card)),
+                calc(100% - var(--chamfer-card)) 100%,
+                var(--chamfer-card) 100%,
+                0 calc(100% - var(--chamfer-card)),
+                0 var(--chamfer-card)
+            );
             transition: 0.2s;
         }
+        #bio-random::before, #stack-tech::before, #exp-pro::before, #formation::before {
+            content: "";
+            position: absolute;
+            inset: 1.5px;
+            background: var(--bg-dark);
+            z-index: -1;
+            clip-path: polygon(
+                var(--chamfer-card) 0,
+                calc(100% - var(--chamfer-card)) 0,
+                100% var(--chamfer-card),
+                100% calc(100% - var(--chamfer-card)),
+                calc(100% - var(--chamfer-card)) 100%,
+                var(--chamfer-card) 100%,
+                0 calc(100% - var(--chamfer-card)),
+                0 var(--chamfer-card)
+            );
+        }
         #bio-random, #stack-tech {
-            border: 1px solid var(--accent);
+            background: var(--accent);
         }
         #stack-tech {
             padding: 20px 24px;
             gap: 14px;
         }
         #exp-pro {
-            border: 1px solid #ff8c00;
+            background: #ff8c00;
             gap: 8px;
         }
         #formation {
-            border: 1px solid #00ffe5;
+            background: #00ffe5;
         }
 
         /* GRILLE OUTILS & TECHNOLOGIES */
@@ -241,9 +320,10 @@
             gap: 10px;
         }
         .stack-chip {
-            background: #1e1f26;
-            border: 1px solid var(--card-border);
-            border-radius: 8px;
+            position: relative;
+            background: #23262e; /* Bordure discrète */
+            border: none;
+            border-radius: 0;
             padding: 12px 12px;
             display: flex;
             align-items: center;
@@ -251,11 +331,39 @@
             gap: 8px;
             color: var(--text-light);
             font-size: 0.9em;
-            transition: 0.2s;
+            z-index: 1;
+            clip-path: polygon(
+                var(--chamfer-chip) 0,
+                calc(100% - var(--chamfer-chip)) 0,
+                100% var(--chamfer-chip),
+                100% calc(100% - var(--chamfer-chip)),
+                calc(100% - var(--chamfer-chip)) 100%,
+                var(--chamfer-chip) 100%,
+                0 calc(100% - var(--chamfer-chip)),
+                0 var(--chamfer-chip)
+            );
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .stack-chip::before {
+            content: "";
+            position: absolute;
+            inset: 1px;
+            background: #1e1f26;
+            z-index: -1;
+            clip-path: polygon(
+                var(--chamfer-chip) 0,
+                calc(100% - var(--chamfer-chip)) 0,
+                100% var(--chamfer-chip),
+                100% calc(100% - var(--chamfer-chip)),
+                calc(100% - var(--chamfer-chip)) 100%,
+                var(--chamfer-chip) 100%,
+                0 calc(100% - var(--chamfer-chip)),
+                0 var(--chamfer-chip)
+            );
         }
         .stack-chip:hover {
             transform: translateY(-2px);
-            border-color: var(--accent);
+            background: var(--accent);
         }
         .stack-chip img {
             width: 34px;
@@ -273,7 +381,7 @@
         }
         .meta-row img {
             height: auto;
-            border-radius: 8px;
+            border-radius: 6px;
             flex: 0 0 auto;
         }
         .meta-text {
@@ -312,24 +420,64 @@
             max-width: 1980px;
             margin: 0 auto;
         }
+
+        /* Cartes Projets — 4 coins coupés à 45° */
         #projets-personnels, #projets-professionnels, #projets-iut {
+            position: relative;
             width: 340px;
             max-width: 100%;
-            background-color: #2b425a;
-            border-radius: 12px;
-            padding: 15px;
-            transition: 0.2s;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border: none;
+            border-radius: 0;
+            padding: 16px;
             display: flex;
             flex-direction: column;
+            z-index: 1;
+            clip-path: polygon(
+                var(--chamfer-card) 0,
+                calc(100% - var(--chamfer-card)) 0,
+                100% var(--chamfer-card),
+                100% calc(100% - var(--chamfer-card)),
+                calc(100% - var(--chamfer-card)) 100%,
+                var(--chamfer-card) 100%,
+                0 calc(100% - var(--chamfer-card)),
+                0 var(--chamfer-card)
+            );
+            transition: transform 0.2s ease, filter 0.25s ease;
         }
-        #projets-personnels { border: 1px solid #22ff00; }
-        #projets-professionnels { border: 1px solid #ff8c00; }
-        #projets-iut { border: 1px solid #00ffe5; }
-        #projets-personnels:hover, #projets-professionnels:hover, #projets-iut:hover {
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        #projets-personnels::before, #projets-professionnels::before, #projets-iut::before {
+            content: "";
+            position: absolute;
+            inset: 1.5px;
+            background: #2b425a;
+            z-index: -1;
+            clip-path: polygon(
+                var(--chamfer-card) 0,
+                calc(100% - var(--chamfer-card)) 0,
+                100% var(--chamfer-card),
+                100% calc(100% - var(--chamfer-card)),
+                calc(100% - var(--chamfer-card)) 100%,
+                var(--chamfer-card) 100%,
+                0 calc(100% - var(--chamfer-card)),
+                0 var(--chamfer-card)
+            );
+        }
+        #projets-personnels { background: #22ff00; }
+        #projets-professionnels { background: #ff8c00; }
+        #projets-iut { background: #00ffe5; }
+
+        #projets-personnels:hover {
             transform: translateY(-3px);
+            filter: drop-shadow(0 6px 16px rgba(34, 255, 0, 0.22));
         }
+        #projets-professionnels:hover {
+            transform: translateY(-3px);
+            filter: drop-shadow(0 6px 16px rgba(255, 140, 0, 0.22));
+        }
+        #projets-iut:hover {
+            transform: translateY(-3px);
+            filter: drop-shadow(0 6px 16px rgba(0, 255, 229, 0.22));
+        }
+
         .card-content {
             flex: 1;
             display: flex;
@@ -338,26 +486,51 @@
         }
         .card-content img {
             width: 100%;
+            clip-path: polygon(
+                var(--chamfer-sm) 0,
+                calc(100% - var(--chamfer-sm)) 0,
+                100% var(--chamfer-sm),
+                100% calc(100% - var(--chamfer-sm)),
+                calc(100% - var(--chamfer-sm)) 100%,
+                var(--chamfer-sm) 100%,
+                0 calc(100% - var(--chamfer-sm)),
+                0 var(--chamfer-sm)
+            );
         }
 
-        /* BOUTONS DISCOVER */
+        /* BOUTONS DISCOVER (4 coins coupés à 45°) */
         .cat-btn-personnel, .cat-btn-professionnel, .cat-btn-iut {
             border: none;
             padding: 12px 25px;
-            border-radius: 10px;
+            border-radius: 0;
             color: var(--text-light);
             font-size: 1em;
+            font-weight: bold;
             cursor: pointer;
-            transition: 0.2s;
+            transition: opacity 0.2s ease, transform 0.2s ease;
             margin-top: 15px;
             display: flex;
             justify-content: center;
             align-items: center;
             text-decoration: none;
+            clip-path: polygon(
+                var(--chamfer-sm) 0,
+                calc(100% - var(--chamfer-sm)) 0,
+                100% var(--chamfer-sm),
+                100% calc(100% - var(--chamfer-sm)),
+                calc(100% - var(--chamfer-sm)) 100%,
+                var(--chamfer-sm) 100%,
+                0 calc(100% - var(--chamfer-sm)),
+                0 var(--chamfer-sm)
+            );
         }
         .cat-btn-personnel { background: #15ff0099; }
         .cat-btn-professionnel { background: #ff8c00; }
         .cat-btn-iut { background: #00c8ff; }
+
+        .cat-btn-personnel:hover, .cat-btn-professionnel:hover, .cat-btn-iut:hover {
+            opacity: 0.9;
+        }
 
         /* CONTACT */
         #contact {
@@ -377,7 +550,6 @@
             text-underline-offset: 3px;
             transition: opacity 0.2s ease, color 0.2s ease;
         }
-        
         #contact a:hover {
             opacity: 0.85;
         }
@@ -511,7 +683,7 @@
                     <div class="stack-group">
                         <span class="stack-label">Programmation & Simulation</span>
                         <div class="stack-row">
-                            <div class="stack-chip"><img src="images/logos/c.webp" alt="C++"><span>C / C++</span></div>
+                            <div class="stack-chip"><img src="images/logos/c.webp" alt="C / C++"><span>C / C++</span></div>
                             <div class="stack-chip"><img src="images/logos/python.png" alt="Python"><span>Python</span></div>
                             <div class="stack-chip"><img src="images/logos/matlab.png" alt="MATLAB"><span>MATLAB</span></div>
                             <div class="stack-chip"><img src="images/logos/labview.png" alt="LabVIEW"><span>LabVIEW</span></div>
