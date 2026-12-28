@@ -398,7 +398,7 @@ h1::after {
 .toggle-btn::before {
     content: "";
     position: absolute;
-    inset: 1px;
+    inset: 1.5px;
     background: var(--card-bg);
     z-index: -1;
     clip-path: polygon(
