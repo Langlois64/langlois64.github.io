@@ -174,7 +174,7 @@ h1::after {
     background: var(--card-border); /* Couleur de la bordure */
     border-radius: 0;
     border: none;
-    padding: 17px; /* 1px bordure + 16px marge interne */
+    padding: 16px; /* 1px bordure + 16px marge interne */
     display: flex;
     flex-direction: column;
     gap: 12px;
